@@ -272,7 +272,7 @@ fun OnboardingScreen(onFinish: () -> Unit) {
                 Text(
                     text = "Pass with Confidence. Learn with Intelligence.",
                     style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.6f),
+                    color = TextMutedDark,
                     textAlign = TextAlign.Center
                 )
             }
@@ -323,7 +323,7 @@ fun OnboardingScreen(onFinish: () -> Unit) {
                     Text(
                         text = slide.description,
                         style = MaterialTheme.typography.bodyLarge,
-                        color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.7f),
+                        color = TextMutedDark,
                         textAlign = TextAlign.Center,
                         modifier = Modifier.padding(horizontal = 16.dp),
                         lineHeight = 22.sp
@@ -441,7 +441,7 @@ fun AuthScreen(onAuthSuccess: (String, String, Int, String, String) -> Unit) {
                 Text(
                     text = "Configure your profile to start exam prep",
                     style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.6f)
+                    color = TextMutedDark
                 )
 
                 Spacer(modifier = Modifier.height(32.dp))
@@ -1747,7 +1747,7 @@ fun StoreScreen(
                                     text = "Exam Credits Activated + AI Chat Unlocked",
                                     fontWeight = FontWeight.Bold,
                                     fontSize = (13 * scaleFactor).sp,
-                                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f)
+                                    color = TextMutedDark
                                 )
                             }
 
@@ -1757,7 +1757,7 @@ fun StoreScreen(
                                 style = MaterialTheme.typography.bodyMedium,
                                 fontSize = (13 * scaleFactor).sp,
                                 lineHeight = 19.sp,
-                                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.9f)
+                                color = TextColorDark
                             )
 
                             Spacer(modifier = Modifier.height(4.dp))
@@ -2045,7 +2045,7 @@ fun StoreScreen(
                                 modifier = Modifier.fillMaxWidth(),
                                 enabled = !viewModel.isPaystackVerifying.value
                             ) {
-                                Text("Change Billing Details", color = Color.Gray, fontSize = (12 * scaleFactor).sp)
+                                Text("Change Billing Details", color = TextMutedDark, fontSize = (12 * scaleFactor).sp)
                             }
                         }
                     }
@@ -2070,7 +2070,7 @@ fun BenefitRow(icon: String, title: String, desc: String) {
         Text(text = icon, fontSize = 18.sp, modifier = Modifier.padding(top = 2.dp))
         Column {
             Text(text = title, fontWeight = FontWeight.Bold, fontSize = 13.sp)
-            Text(text = desc, color = Color.Gray, fontSize = 11.sp, lineHeight = 14.sp)
+            Text(text = desc, color = TextMutedDark, fontSize = 11.sp, lineHeight = 14.sp)
         }
     }
 }
@@ -2145,7 +2145,7 @@ fun GlassyToastNotification(
                 Icon(
                     imageVector = Icons.Default.Close,
                     contentDescription = "Close",
-                    tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.4f),
+                    tint = TextMutedDark,
                     modifier = Modifier.size(16.dp)
                 )
             }
@@ -3473,7 +3473,7 @@ fun AIChatScreen(viewModel: AppViewModel) {
                         modifier = Modifier
                             .weight(1f)
                             .testTag("chat_input_text_field"),
-                        placeholder = { Text("Ask something...", color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)) },
+                        placeholder = { Text("Ask something...", color = TextMutedDark) },
                         textStyle = androidx.compose.ui.text.TextStyle(
                             color = MaterialTheme.colorScheme.onSurface,
                             fontSize = (15 * scaleFactor).sp
@@ -3624,7 +3624,7 @@ fun AIChatScreen(viewModel: AppViewModel) {
                             Text(
                                 text = "Click Bookmark icon in current chat to save.",
                                 style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f),
+                                color = TextMutedDark,
                                 fontSize = (12 * scaleFactor).sp
                             )
                         }
@@ -3991,7 +3991,7 @@ fun SavedChatPreviewDialog(
 
                     items(history) { (text, isUser) ->
                         val bubbleBg = if (isUser) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceVariant
-                        val bubbleBorderColor = if (isUser) primaryColor.copy(alpha = 0.5f) else Color.LightGray.copy(alpha = 0.5f)
+                        val bubbleBorderColor = if (isUser) primaryColor.copy(alpha = 0.5f) else Color(0xFF6A6A72).copy(alpha = 0.5f)
                         val textCol = if (isUser) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurface
                         val senderLabel = if (isUser) "Student Question" else "Eself Academic Bot"
 
@@ -4878,7 +4878,7 @@ fun FlashcardView(scaleFactor: Float) {
         Text(
             text = "Tap Card to flip & reveal answer. Swipe or click below to proceed.",
             style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.85f),
+            color = TextMutedDark,
             fontSize = (12 * scaleFactor).sp
         )
 

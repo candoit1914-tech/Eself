@@ -9,7 +9,7 @@ const router = express.Router();
 const PAYSTACK_SECRET = process.env.PAYSTACK_SECRET_KEY;
 
 // POST /payments/initialize
-router.post('/initialize', authenticate, async (req, res) => {
+router.post('/initialize', async (req, res) => {
   try {
     const { email, amount, studentId } = req.body;
 
