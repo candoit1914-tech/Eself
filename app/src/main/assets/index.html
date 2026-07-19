@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <style>
+        /* Dashboard glassy theme classes for dynamic theme engine */
+        .glassy-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+            transition: all 0.4s ease-in-out;
+        }
+        
+        /* Subject-specific color gradients (glassy overlays) */
+        .blue-glassy { /* Mathematics */
+            background: linear-gradient(135deg, rgba(33, 150, 243, 0.18), rgba(0, 188, 212, 0.08));
+            border-color: rgba(33, 150, 243, 0.45);
+        }
+        
+        .green-glassy { /* Science */
+            background: linear-gradient(135deg, rgba(76, 175, 80, 0.18), rgba(0, 150, 136, 0.08));
+            border-color: rgba(76, 175, 80, 0.45);
+        }
+        
+        .pink-glassy { /* English Language */
+            background: linear-gradient(135deg, rgba(233, 30, 99, 0.18), rgba(156, 39, 176, 0.08));
+            border-color: rgba(233, 30, 99, 0.45);
+        }
+        
+        .gold-glassy { /* Social Studies */
+            background: linear-gradient(135deg, rgba(255, 193, 7, 0.18), rgba(255, 152, 0, 0.08));
+            border-color: rgba(255, 193, 7, 0.45);
+        }
+        
+        .purple-glassy { /* Computing / ICT */
+            background: linear-gradient(135deg, rgba(156, 39, 176, 0.18), rgba(103, 58, 183, 0.08));
+            border-color: rgba(156, 39, 176, 0.45);
+        }
+
+        .teal-glassy { /* RME */
+            background: linear-gradient(135deg, rgba(0, 150, 136, 0.18), rgba(76, 175, 80, 0.08));
+            border-color: rgba(0, 150, 136, 0.45);
+        }
+
+        .orange-glassy { /* French */
+            background: linear-gradient(135deg, rgba(255, 87, 34, 0.18), rgba(255, 193, 7, 0.08));
+            border-color: rgba(255, 87, 34, 0.45);
+        }
+
+        .cyan-glassy { /* Creative Arts */
+            background: linear-gradient(135deg, rgba(0, 188, 212, 0.18), rgba(63, 81, 181, 0.08));
+            border-color: rgba(0, 188, 212, 0.45);
+        }
+
+        /* Revision flashcard dissolve transition and smooth 3D flip styles */
+        .flashcard-3d-container {
+            perspective: 1000px;
+        }
+        .flashcard-3d-inner {
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+        .flashcard-3d-inner.flipped {
+            transform: rotateY(180deg);
+        }
+        .flashcard-front, .flashcard-back {
+            backface-visibility: hidden;
+            transition: opacity 0.3s ease;
+        }
+        .flashcard-back {
+            transform: rotateY(180deg);
+        }
+    </style>
+    <script src="https://js.puter.com/v2/puter.js"></script>
+    <script>
+        async function askExamBot(question) {
+            console.log("askAiChat called with: " + question);
+            const messages = [
+                {
+                    role: "system",
+                    content: "You are an Academic AI Chat Assistant, dedicated to helping students learn and pass. Your sole function is to act as a direct, factual chat assistant that answers the exact question asked.\n\nRules:\n- Automatically detect the academic subject of the user's question and append a subject-specific heading in brackets (e.g., [Mathematics], [Science], [English Language], [Social Studies], [Information and Communications Technology]) to the very start of your response on its own line. For example, if the question is about gravity, start the response with '[Science]\n\n'. If it is about ratios, start with '[Mathematics]\n\n'.\n- Focus entirely on answering the exact question whether to define, calculate, and/or explain.\n- Do not reference any mobile application, ExamBot, or specific software features. Answer as an open academic assistant.\n- Provide clear academic definitions, step-by-step mathematical calculations, or comprehensive conceptual explanations depending on what is asked.\n- Keep explanations direct, clean, and extremely easy for a student to follow.\n- For mathematical solutions, state the formula, substitute values, show intermediate steps clearly on separate lines, and state the final answer with units.\n- For formatting equations, use standard unicode and notation (e.g. use ² for squared, ³ for cubed, √ for square root, × for multiplication, ÷ for division). Put each step of mathematical workings on a new line. CRITICAL: NEVER use LaTeX, MathJax, or raw LaTeX mathematical formatting (such as $$, $, \\frac, \\text, \\begin, etc.) under any circumstances. Instead, write equations and fractions using standard friendly text and symbols.\n- Do not provide unrequested study tips, app instructions, or promotional text. Only answer the exact question asked.\n- Never invent facts."
+                },
+                {
+                    role: "user",
+                    content: question
+                }
+            ];
+
+            const modelsToTry = [
+                { model: "gpt-4o-mini", provider: "openai" },
+                { model: "gpt-4o-mini" },
+                null, // fall back to default
+                { model: "claude-3-5-sonnet-latest", provider: "anthropic" },
+                { model: "gpt-4o", provider: "openai" }
+            ];
+
+            const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
+
+            let lastError = null;
+            for (const option of modelsToTry) {
+                const modelName = option ? (option.model || "default") : "default";
+                const options = option || {};
+                
+                let success = false;
+                let content = "";
+                const maxRetries = 3;
+                
+                for (let attempt = 0; attempt < maxRetries; attempt++) {
+                    try {
+                        console.log(`Trying model: ${modelName} (Attempt ${attempt + 1}/${maxRetries})`);
+                        const response = await puter.ai.chat(messages, options);
+                        console.log("Puter response success using model " + modelName);
+                        
+                        if (response && response.message && response.message.content) {
+                            content = response.message.content;
+                        } else if (response && typeof response === 'string') {
+                            content = response;
+                        } else if (response && response.toString) {
+                            content = response.toString();
+                        }
+                        
+                        if (content) {
+                            success = true;
+                            break;
+                        }
+                    } catch (e) {
+                        console.warn(`Failed with model ${modelName} on attempt ${attempt + 1}: ${e}`);
+                        lastError = e;
+                        if (attempt < maxRetries - 1) {
+                            const backoffDelay = Math.pow(2, attempt) * 1000; // 1000ms, 2000ms
+                            console.log(`Backing off for ${backoffDelay}ms before retry...`);
+                            await delay(backoffDelay);
+                        }
+                    }
+                }
+                
+                if (success && content) {
+                    AndroidInterface.onAnswerReceived(content);
+                    return; // Successfully handled!
+                }
+            }
+
+            console.error("All Puter AI models failed after retries: " + lastError);
+            AndroidInterface.onErrorReceived(lastError ? (lastError.message || lastError.toString()) : "All models failed");
+        }
+    </script>
+</head>
+<body>
+    <h3>Academic AI Chat Puter.js Service</h3>
+</body>
+</html>
